@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-05
+
 ## [1.1.0] - 2026-12-05
 
 ### Added
@@ -28,5 +30,6 @@ the notes of the version's GitHub Release.
 
 - The demo devices, weather provider, scene entries and widget of the template.
 
-[Unreleased]: https://github.com/gboulvin/gladys-paprika/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/gboulvin/gladys-paprika/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/gboulvin/gladys-paprika/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/gboulvin/gladys-paprika/releases/tag/v1.1.0
