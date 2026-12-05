@@ -1,6 +1,6 @@
 # Paprika
 
-Recettes et menus Paprika
+Recipes, meal plan and grocery list from [Paprika Recipe Manager](https://www.paprikaapp.com) in Gladys. The service is reached through the Paprika cloud: the integration needs Internet access and never changes your data (read-only).
 
 ## Installation
 
@@ -10,11 +10,37 @@ Recettes et menus Paprika
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+Open the **Configuration** tab and fill in:
+
+- **Email** and **Password** of your Paprika account (the one the Paprika apps use; the integration relies on the unofficial sync service of the apps, as Paprika offers no public API);
+- **Refresh interval**: how often Paprika is read (5 minutes minimum, 15 by default).
+
+Click **Test the connection** to check the credentials: the message shows the number of recipes, meals today and items to buy.
 
 ## Usage
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+Add the **Paprika** device from the Discovery tab. Its features:
+
+- **Recipes**, **Meals planned today**, **Groceries to buy**: counters;
+- **Today's menu** and **Tomorrow's menu**: text, the meal names of the planner.
+
+## Scenes and dashboards
+
+**Triggers**
+
+- **Meal planned**: a meal is added to the planner for today or later. Filter by meal (breakfast, lunch, dinner, snack). Variables: `name`, `meal_type`, `date`.
+- **Grocery item added**: an item to buy is added to the list. Variable: `name`.
+
+The first read after a start only records the current state: no event fires for what already exists.
+
+**Actions**
+
+- **Refresh Paprika**: reads Paprika now. Outputs: `recipes`, `meals_today`, `groceries_to_buy`.
+- **Get the menu**: the meals of today or tomorrow. Outputs: `menu` (names separated by ·), `meals` (count). Handy to announce the menu in the morning.
+
+**Widget**
+
+**Paprika menu**: today's meals, the three counters and a **Refresh** button.
 
 ## Help
 

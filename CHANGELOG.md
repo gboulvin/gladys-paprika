@@ -13,5 +13,17 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the Paprika integration, created from the Gladys JavaScript template.
+- Read-only access to a Paprika account through its cloud (email and password in the configuration): a `Paprika` device with recipe, meals-today and groceries-to-buy counters, and today's and tomorrow's menus as text.
+- Scene triggers `meal_planned` and `grocery_item_added`, scene actions `refresh_paprika` and `get_menu`, and the `paprika_menu` dashboard widget.
+- A "Test the connection" button in the configuration.
+- Manifest texts and documentation in English, French, German and Spanish.
+
+### Changed
+
+- The SDK `@gladysassistant/integration-sdk` is at its latest version (0.16.1).
+
+### Removed
+
+- The demo devices, weather provider, scene entries and widget of the template.
 
 [Unreleased]: https://github.com/gboulvin/gladys-paprika/commits/main

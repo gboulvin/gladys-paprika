@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <rect width="800" height="534" fill="#fbf1e4"/>
+  <rect y="394" width="800" height="140" fill="#d9472b"/>
+  <g transform="translate(400 168) scale(0.9)">
+    <path d="M0 -70 C-95 -120 -150 -30 -105 45 C-70 105 -25 120 0 105 C25 120 70 105 105 45 C150 -30 95 -120 0 -70Z" fill="#d9472b"/>
+    <path d="M0 -70 C-95 -120 -150 -30 -105 45 C-70 105 -25 120 0 105 C25 120 70 105 105 45 C150 -30 95 -120 0 -70Z" fill="none" stroke="#a9301a" stroke-width="6"/>
+    <path d="M-5 -70 C-10 -100 -30 -118 -55 -122 C-45 -100 -35 -88 -5 -70Z" fill="#3f8f3a"/>
+    <path d="M5 -70 C10 -105 35 -125 65 -126 C58 -100 40 -85 5 -70Z" fill="#2f7a2e"/>
+    <path d="M0 -70 C-2 -92 4 -108 18 -120" fill="none" stroke="#2f7a2e" stroke-width="9" stroke-linecap="round"/>
+    <ellipse cx="-50" cy="-15" rx="14" ry="26" fill="#ffffff" opacity="0.25" transform="rotate(25 -50 -15)"/>
+  </g>
+  <text x="400" y="352" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="92" font-weight="700" fill="#3b2a20">Paprika</text>
+  <text x="400" y="458" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="34" fill="#fbf1e4">Recettes · Menus · Courses</text>
+</svg>

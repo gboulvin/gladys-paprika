@@ -3,177 +3,383 @@
   "type": "device",
   "name": "Paprika",
   "description": {
-    "en": "Recettes et menus Paprika",
-    "fr": "Intégration Paprika pour Gladys Assistant.",
-    "de": "Paprika-Integration für Gladys Assistant.",
-    "es": "Integración de Paprika para Gladys Assistant."
+    "en": "Recipes, meal plan and grocery list from Paprika",
+    "fr": "Recettes, menus et courses de Paprika dans Gladys",
+    "de": "Rezepte, Menüplan und Einkaufsliste aus Paprika",
+    "es": "Recetas, menús y lista de la compra de Paprika"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-paprika:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-paprika/main/cover.png",
   "categories": ["services"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Sign in with your Paprika Recipe Manager account (the one used by the apps). Paprika has no official API: the integration reads your data, it never changes it.",
+        "fr": "Connectez-vous avec votre compte Paprika Recipe Manager (celui des applications). Paprika n'a pas d'API officielle : l'intégration lit vos données, sans jamais les modifier.",
+        "de": "Melde dich mit deinem Paprika-Recipe-Manager-Konto an (dem der Apps). Paprika hat keine offizielle API: Die Integration liest deine Daten und ändert sie nie.",
+        "es": "Inicia sesión con tu cuenta de Paprika Recipe Manager (la de las apps). Paprika no tiene API oficial: la integración lee tus datos y nunca los modifica."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.paprikaapp.com",
+          "label": {
+            "en": "Paprika website",
+            "fr": "Site de Paprika",
+            "de": "Paprika-Website",
+            "es": "Sitio de Paprika"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "email",
+      "type": "string",
+      "label": {
+        "en": "Email",
+        "fr": "E-mail",
+        "de": "E-Mail",
+        "es": "Correo electrónico"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "description": {
+        "en": "Email of your Paprika account.",
+        "fr": "E-mail de votre compte Paprika.",
+        "de": "E-Mail deines Paprika-Kontos.",
+        "es": "Correo de tu cuenta de Paprika."
+      },
+      "placeholder": {
+        "en": "e.g. you@example.com",
+        "fr": "ex. vous@exemple.fr",
+        "de": "z. B. du@beispiel.de",
+        "es": "p. ej. tu@ejemplo.es"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "description": {
+        "en": "Password of your Paprika account.",
+        "fr": "Mot de passe de votre compte Paprika.",
+        "de": "Passwort deines Paprika-Kontos.",
+        "es": "Contraseña de tu cuenta de Paprika."
+      },
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often Paprika is read, in seconds (5 minutes minimum).",
+        "fr": "Fréquence de lecture de Paprika, en secondes (5 minutes minimum).",
+        "de": "Wie oft Paprika gelesen wird, in Sekunden (mindestens 5 Minuten).",
+        "es": "Frecuencia de lectura de Paprika, en segundos (mínimo 5 minutos)."
       },
       "required": false,
-      "default": 300,
-      "min": 60,
+      "default": 900,
+      "min": 300,
       "max": 3600
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "meal_planned",
+      "label": {
+        "en": "Meal planned",
+        "fr": "Repas planifié",
+        "de": "Mahlzeit geplant",
+        "es": "Comida planificada"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A meal was added to the Paprika meal planner.",
+        "fr": "Un repas a été ajouté au planning de repas Paprika.",
+        "de": "Eine Mahlzeit wurde im Paprika-Menüplan hinzugefügt.",
+        "es": "Se añadió una comida al planificador de Paprika."
       },
       "fields": [
         {
-          "key": "device",
+          "key": "meal_type",
           "type": "select",
-          "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "label": {
+            "en": "Meal",
+            "fr": "Repas",
+            "de": "Mahlzeit",
+            "es": "Comida"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "breakfast",
+              "label": {
+                "en": "Breakfast",
+                "fr": "Petit-déjeuner",
+                "de": "Frühstück",
+                "es": "Desayuno"
+              }
+            },
+            {
+              "value": "lunch",
+              "label": {
+                "en": "Lunch",
+                "fr": "Déjeuner",
+                "de": "Mittagessen",
+                "es": "Almuerzo"
+              }
+            },
+            {
+              "value": "dinner",
+              "label": {
+                "en": "Dinner",
+                "fr": "Dîner",
+                "de": "Abendessen",
+                "es": "Cena"
+              }
+            },
+            {
+              "value": "snack",
+              "label": {
+                "en": "Snack",
+                "fr": "Collation",
+                "de": "Snack",
+                "es": "Merienda"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "name",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Meal name",
+            "fr": "Nom du repas",
+            "de": "Name der Mahlzeit",
+            "es": "Nombre de la comida"
+          }
+        },
+        {
+          "key": "meal_type",
+          "type": "string",
+          "label": {
+            "en": "Meal type",
+            "fr": "Type de repas",
+            "de": "Art der Mahlzeit",
+            "es": "Tipo de comida"
+          }
+        },
+        {
+          "key": "date",
+          "type": "string",
+          "label": {
+            "en": "Date (YYYY-MM-DD)",
+            "fr": "Date (AAAA-MM-JJ)",
+            "de": "Datum (JJJJ-MM-TT)",
+            "es": "Fecha (AAAA-MM-DD)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "grocery_item_added",
+      "label": {
+        "en": "Grocery item added",
+        "fr": "Article de courses ajouté",
+        "de": "Einkaufsartikel hinzugefügt",
+        "es": "Artículo de compra añadido"
+      },
+      "description": {
+        "en": "An item to buy was added to the Paprika grocery list.",
+        "fr": "Un article à acheter a été ajouté à la liste de courses Paprika.",
+        "de": "Ein Artikel wurde der Paprika-Einkaufsliste hinzugefügt.",
+        "es": "Se añadió un artículo a la lista de la compra de Paprika."
+      },
+      "variables": [
+        {
+          "key": "name",
+          "type": "string",
+          "label": {
+            "en": "Item",
+            "fr": "Article",
+            "de": "Artikel",
+            "es": "Artículo"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_paprika",
+      "label": {
+        "en": "Refresh Paprika",
+        "fr": "Actualiser Paprika",
+        "de": "Paprika aktualisieren",
+        "es": "Actualizar Paprika"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Read Paprika now instead of waiting for the next refresh.",
+        "fr": "Lit Paprika maintenant, sans attendre le prochain rafraîchissement.",
+        "de": "Liest Paprika sofort, ohne die nächste Aktualisierung abzuwarten.",
+        "es": "Lee Paprika ahora, sin esperar a la próxima actualización."
+      },
+      "timeout_seconds": 30,
+      "outputs": [
+        {
+          "key": "recipes",
+          "type": "number",
+          "label": {
+            "en": "Recipes",
+            "fr": "Recettes",
+            "de": "Rezepte",
+            "es": "Recetas"
+          }
+        },
+        {
+          "key": "meals_today",
+          "type": "number",
+          "label": {
+            "en": "Meals today",
+            "fr": "Repas du jour",
+            "de": "Mahlzeiten heute",
+            "es": "Comidas de hoy"
+          }
+        },
+        {
+          "key": "groceries_to_buy",
+          "type": "number",
+          "label": {
+            "en": "Items to buy",
+            "fr": "Articles à acheter",
+            "de": "Artikel zu kaufen",
+            "es": "Artículos por comprar"
+          }
+        }
+      ]
+    },
+    {
+      "key": "get_menu",
+      "label": {
+        "en": "Get the menu",
+        "fr": "Lire le menu",
+        "de": "Menü abrufen",
+        "es": "Obtener el menú"
+      },
+      "description": {
+        "en": "Read the meals planned for today or tomorrow, to announce or send them.",
+        "fr": "Lit les repas prévus aujourd'hui ou demain, pour les annoncer ou les envoyer.",
+        "de": "Liest die für heute oder morgen geplanten Mahlzeiten, zum Ansagen oder Senden.",
+        "es": "Lee las comidas previstas para hoy o mañana, para anunciarlas o enviarlas."
+      },
+      "timeout_seconds": 30,
       "fields": [
         {
-          "key": "device",
+          "key": "day",
           "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
+          "label": {
+            "en": "Day",
+            "fr": "Jour",
+            "de": "Tag",
+            "es": "Día"
+          },
+          "required": true,
+          "default": "today",
+          "options": [
+            {
+              "value": "today",
+              "label": {
+                "en": "Today",
+                "fr": "Aujourd'hui",
+                "de": "Heute",
+                "es": "Hoy"
+              }
+            },
+            {
+              "value": "tomorrow",
+              "label": {
+                "en": "Tomorrow",
+                "fr": "Demain",
+                "de": "Morgen",
+                "es": "Mañana"
+              }
+            }
+          ]
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "menu",
+          "type": "string",
+          "label": {
+            "en": "Menu",
+            "fr": "Menu",
+            "de": "Menü",
+            "es": "Menú"
+          }
+        },
+        {
+          "key": "meals",
+          "type": "number",
+          "label": {
+            "en": "Number of meals",
+            "fr": "Nombre de repas",
+            "de": "Anzahl Mahlzeiten",
+            "es": "Número de comidas"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "paprika_menu",
+      "label": {
+        "en": "Paprika menu",
+        "fr": "Menu Paprika",
+        "de": "Paprika-Menü",
+        "es": "Menú de Paprika"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Today's meals, recipe and grocery counters, and a refresh button.",
+        "fr": "Repas du jour, compteurs de recettes et de courses, bouton d'actualisation.",
+        "de": "Heutige Mahlzeiten, Zähler für Rezepte und Einkäufe, Aktualisieren-Knopf.",
+        "es": "Comidas de hoy, contadores de recetas y compras, botón de actualizar."
+      },
+      "icon": "book-open",
+      "action_timeout_seconds": 30
     }
   ]
 }
